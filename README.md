@@ -4,6 +4,8 @@ A portable agent skill that answers the most repeated question of the day: **wha
 
 It asks whether you're eating out or ordering delivery, how many people are eating, and where you are, then combines that with your goal, taste, restrictions, past orders, and a lightweight food profile to return somewhere you can actually go — or a dish you can actually order — plus two or three alternatives. For delivery it prefers restaurants that also serve dine-in.
 
+Works with Claude Code, ChatGPT / Codex, Gemini CLI, Cursor, DeepSeek Harness, and any other skill-aware agent.
+
 ## Why this is portable
 
 - **One format, many platforms.** A `SKILL.md` with YAML frontmatter and a `references/` folder — the Anthropic Agent Skills layout, which Claude Code, Claude.ai, OpenAI Codex/ChatGPT, Gemini CLI, Cursor, and most skill-aware agents can read.
@@ -19,28 +21,36 @@ Pick whichever matches your host.
 **Claude Code / agents that scan `.claude/skills`**
 
 ```bash
-git clone <this-repo> ~/.claude/skills/what-to-eat
+git clone https://github.com/Caelan-Lee/what-to-eat.git ~/.claude/skills/what-to-eat
 ```
 
-**DSH (DeepSeek Harness)**
+**DeepSeek Harness**
 
-```powershell
-Copy-Item -Recurse skill-what-to-eat "$env:USERPROFILE\.dsh\skills\what-to-eat"
+```bash
+git clone https://github.com/Caelan-Lee/what-to-eat.git ~/.dsh/skills/what-to-eat
 ```
 
 **OpenAI Codex / AGENTS.md-style hosts**
 
 ```bash
-cp -r skill-what-to-eat ~/.agents/skills/what-to-eat
+git clone https://github.com/Caelan-Lee/what-to-eat.git ~/.agents/skills/what-to-eat
 ```
 
 **ChatGPT, Claude.ai, Gemini (project or custom GPT)**
 
-Upload `SKILL.md` and the five files in `references/` as project knowledge or attachment. If the host supports a single file only, upload `SKILL.md` alone — it repeats the essentials inline.
+Download the repository, then upload `SKILL.md` and the five files in `references/` as project knowledge or attachment. If the host accepts a single file only, upload `SKILL.md` alone — it repeats the essentials inline.
 
-**Anything else**
+**Anywhere else**
 
-Point the agent at this folder and tell it: "Read SKILL.md before answering questions about what to eat."
+Clone the repo, point the agent at the folder, and tell it: "Read SKILL.md before answering questions about what to eat."
+
+## Update
+
+```bash
+cd ~/.claude/skills/what-to-eat && git pull
+```
+
+Replace the path with whichever location you installed to.
 
 ## Layout
 
@@ -48,6 +58,7 @@ Point the agent at this folder and tell it: "Read SKILL.md before answering ques
 what-to-eat/
 ├── SKILL.md                  # entry point: rules, workflow, output template
 ├── README.md                 # this file
+├── LICENSE                   # MIT
 └── references/
     ├── questions.md          # question bank, forced dine-in/delivery split, group size, degraded mode
     ├── nearby.md             # location handling, venue picking, dine-in-vs-delivery-only rules
@@ -85,6 +96,10 @@ what-to-eat/
 - **Satisfaction is a scored dimension.** Nutritionally perfect plans the user abandons in three days score badly on purpose.
 - **Ranges, not decimals.** False precision ("537 kcal") is treated as an anti-pattern.
 - **Health boundaries are explicit.** No therapeutic diets for pregnancy, diabetes, kidney disease, acute gout, eating disorders, or minors.
+
+## Privacy
+
+`food-profile.md` is written into the user's own working directory and is listed in `.gitignore`, so it never lands in a repository. It stores a neighborhood or landmark at most — never a street address.
 
 ## License
 
