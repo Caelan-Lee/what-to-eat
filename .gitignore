@@ -1,0 +1,11 @@
+# User food profiles are personal data — never commit them.
+# The skill creates this file in the user's working directory at runtime.
+food-profile.md
+**/food-profile.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
